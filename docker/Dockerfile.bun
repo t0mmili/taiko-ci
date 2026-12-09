@@ -10,7 +10,6 @@ LABEL org.opencontainers.image.title="taiko-ci" \
 
 # Install Chromium and dependencies
 RUN apk update && \
-    apk upgrade --available && \
     apk add --no-cache \
         chromium nss freetype harfbuzz ca-certificates ttf-freefont udev
 
