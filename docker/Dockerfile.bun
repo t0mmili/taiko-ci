@@ -1,20 +1,18 @@
 FROM oven/bun:1-alpine
 
+ARG IMAGE_VERSION=0-bun-dev
+
 LABEL org.opencontainers.image.title="taiko-ci" \
       org.opencontainers.image.description="Run Taiko tests in CI with ready-to-use Docker image" \
       org.opencontainers.image.source="https://github.com/t0mmili/taiko-ci" \
-      org.opencontainers.image.version="1-bun" \
+      org.opencontainers.image.version="${IMAGE_VERSION}" \
       org.opencontainers.image.licenses="MIT"
 
-      # Install Chromium and dependencies
-RUN apk add --no-cache \
-    chromium \
-    nss \
-    freetype \
-    harfbuzz \
-    ca-certificates \
-    ttf-freefont \
-    udev
+# Install Chromium and dependencies
+RUN apk update && \
+    apk upgrade --available && \
+    apk add --no-cache \
+        chromium nss freetype harfbuzz ca-certificates ttf-freefont udev
 
 ENV PATH="$PATH:/root/.bun/bin" \
     TAIKO_BROWSER_PATH=/usr/bin/chromium \
