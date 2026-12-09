@@ -11,9 +11,12 @@ LABEL org.opencontainers.image.title="taiko-ci" \
       org.opencontainers.image.licenses="MIT"
 
 # Install Chromium and dependencies
-RUN id && whoami && \
-    apk update && \
-    apk add --no-cache chromium nss freetype harfbuzz ca-certificates ttf-freefont udev
+RUN apk add --no-cache \
+        nss freetype harfbuzz ca-certificates ttf-freefont udev
+
+RUN apk add --no-cache \
+        chromium || true && \
+    chmod 4755 /usr/lib/chromium/chrome-sandbox
 
 ENV PATH="$PATH:/root/.bun/bin" \
     TAIKO_BROWSER_PATH=/usr/bin/chromium \

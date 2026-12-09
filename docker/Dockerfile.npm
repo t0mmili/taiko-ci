@@ -10,7 +10,11 @@ LABEL org.opencontainers.image.title="taiko-ci" \
 
 # Install Chromium and dependencies
 RUN apk add --no-cache \
-        chromium nss freetype harfbuzz ca-certificates ttf-freefont udev
+        nss freetype harfbuzz ca-certificates ttf-freefont udev
+
+RUN apk add --no-cache \
+        chromium || true && \
+    chmod 4755 /usr/lib/chromium/chrome-sandbox
 
 ENV TAIKO_BROWSER_PATH=/usr/bin/chromium \
     TAIKO_SKIP_CHROMIUM_DOWNLOAD=true
