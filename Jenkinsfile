@@ -143,7 +143,7 @@ pipeline {
       }
       post {
         success {
-          stash includes: 'image-*.tar,.trivyignore.yaml', name: 'build-artifacts'
+          stash includes: 'image-*.tar', name: 'build-artifacts'
         }
       }
     }
@@ -157,7 +157,6 @@ pipeline {
           for platform in amd64 arm64; do
             trivy image \
               --input "image-${platform}.tar" \
-              --ignorefile .trivyignore.yaml \
               --format json \
               --output "trivy-results-${TAIKO_IMAGE}-${platform}.json" \
               --severity HIGH,CRITICAL \
