@@ -9,8 +9,7 @@ LABEL org.opencontainers.image.title="taiko-ci" \
       org.opencontainers.image.licenses="MIT"
 
 # Install Chromium and dependencies
-RUN apk update && \
-    apk add --no-cache \
+RUN apk add --no-cache \
         chromium nss freetype harfbuzz ca-certificates ttf-freefont udev
 
 ENV TAIKO_BROWSER_PATH=/usr/bin/chromium \
