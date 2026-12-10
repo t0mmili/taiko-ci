@@ -12,7 +12,7 @@ LABEL org.opencontainers.image.title="taiko-ci" \
 
 # Install Chromium and dependencies
 RUN apk add --no-cache \
-        nss freetype harfbuzz ca-certificates ttf-freefont udev
+        nss freetype harfbuzz ca-certificates ttf-freefont udev nodejs npm
 
 RUN apk add --no-cache \
         chromium || true && \
