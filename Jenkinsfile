@@ -216,7 +216,7 @@ pipeline {
           """
         }
 
-        sh 'docker buildx imagetools inspect "${DOCKER_REPO}:${IMAGE_TAG}"'
+        sh 'docker buildx imagetools inspect "${DOCKER_REPO}:${IMAGE_TAG}-${TAIKO_IMAGE}"'
       }
     }
   }
