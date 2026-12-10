@@ -60,6 +60,7 @@ Environment variables already baked into the image:
 Optional:
 
 - `TAIKO_BROWSER_ARGS: '--no-sandbox,--start-maximized,--disable-dev-shm-usage'`
+- `TAIKO_ENABLE_ACTION_OUTPUT: 'true'`
 
 ## :page_facing_up: License
 
